@@ -82,34 +82,6 @@ func (c *DelegatedAuthClient) GetAuditLog(ctx context.Context, id string) (*GetA
 	return &result, nil
 }
 
-// <Warning>
-//   Applications are deprecated and will be removed in a future release. See details [here](https://docs.dfns.co/deprecation/applications-deprecation).
-//   </Warning>
-// Deprecated: This endpoint is deprecated.
-func (c *DelegatedAuthClient) ListApplications(ctx context.Context) (*ListApplicationsResponse, error) {
-	path := "/auth/apps"
-	var result ListApplicationsResponse
-	err := c.client.Do(ctx, "GET", path, nil, &result, false)
-	if err != nil {
-		return nil, err
-	}
-	return &result, nil
-}
-
-// <Warning>
-//   Applications are deprecated and will be removed in a future release. See details [here](https://docs.dfns.co/deprecation/applications-deprecation).
-//   </Warning>
-// Deprecated: This endpoint is deprecated.
-func (c *DelegatedAuthClient) GetApplication(ctx context.Context, appID string) (*GetApplicationResponse, error) {
-	path := "/auth/apps/" + url.PathEscape(appID)
-	var result GetApplicationResponse
-	err := c.client.Do(ctx, "GET", path, nil, &result, false)
-	if err != nil {
-		return nil, err
-	}
-	return &result, nil
-}
-
 // List all credentials for a user.
 func (c *DelegatedAuthClient) ListCredentials(ctx context.Context) (*ListCredentialsResponse, error) {
 	path := "/auth/credentials"

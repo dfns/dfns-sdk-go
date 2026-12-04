@@ -30,7 +30,6 @@ type CreateUserActionChallengeRequest struct {
 type CreateUserActionChallengeResponse struct {
 	Challenge string `json:"challenge"`
 	ChallengeIdentifier string `json:"challengeIdentifier"`
-	Rp *map[string]interface{} `json:"rp,omitempty"`
 	SupportedCredentialKinds []map[string]interface{} `json:"supportedCredentialKinds"`
 	UserVerification string `json:"userVerification"`
 	Attestation string `json:"attestation"`
@@ -58,24 +57,6 @@ type GetAuditLogResponse struct {
 	ResponseStatus interface{} `json:"responseStatus"`
 	ResponseError interface{} `json:"responseError"`
 	FirstFactorCredential map[string]interface{} `json:"firstFactorCredential"`
-}
-
-// List Applications
-type ListApplicationsResponse struct {
-	Items []map[string]interface{} `json:"items"`
-}
-
-// Get Application
-type GetApplicationResponse struct {
-	AppID string `json:"appId"`
-	Kind string `json:"kind"`
-	OrgID string `json:"orgId"`
-	ExpectedRpID *string `json:"expectedRpId,omitempty"`
-	Name string `json:"name"`
-	IsActive bool `json:"isActive"`
-	ExpectedOrigin *string `json:"expectedOrigin,omitempty"`
-	PermissionAssignments []map[string]interface{} `json:"permissionAssignments"`
-	AccessTokens []types.PersonalAccessToken `json:"accessTokens"`
 }
 
 // List Credentials
@@ -173,7 +154,6 @@ type CreateLoginChallengeRequest struct {
 type CreateLoginChallengeResponse struct {
 	Challenge string `json:"challenge"`
 	ChallengeIdentifier string `json:"challengeIdentifier"`
-	Rp *map[string]interface{} `json:"rp,omitempty"`
 	SupportedCredentialKinds []map[string]interface{} `json:"supportedCredentialKinds"`
 	UserVerification string `json:"userVerification"`
 	Attestation string `json:"attestation"`
@@ -365,7 +345,6 @@ type CreatePersonalAccessTokenResponse struct {
 	IsActive bool `json:"isActive"`
 	Kind string `json:"kind"`
 	LinkedUserID string `json:"linkedUserId"`
-	LinkedAppID string `json:"linkedAppId"`
 	Name string `json:"name"`
 	OrgID string `json:"orgId"`
 	PublicKey string `json:"publicKey"`
@@ -381,7 +360,6 @@ type GetPersonalAccessTokenResponse struct {
 	IsActive bool `json:"isActive"`
 	Kind string `json:"kind"`
 	LinkedUserID string `json:"linkedUserId"`
-	LinkedAppID string `json:"linkedAppId"`
 	Name string `json:"name"`
 	OrgID string `json:"orgId"`
 	PermissionAssignments []map[string]interface{} `json:"permissionAssignments"`
@@ -403,7 +381,6 @@ type UpdatePersonalAccessTokenResponse struct {
 	IsActive bool `json:"isActive"`
 	Kind string `json:"kind"`
 	LinkedUserID string `json:"linkedUserId"`
-	LinkedAppID string `json:"linkedAppId"`
 	Name string `json:"name"`
 	OrgID string `json:"orgId"`
 	PermissionAssignments []map[string]interface{} `json:"permissionAssignments"`
@@ -419,7 +396,6 @@ type DeletePersonalAccessTokenResponse struct {
 	IsActive bool `json:"isActive"`
 	Kind string `json:"kind"`
 	LinkedUserID string `json:"linkedUserId"`
-	LinkedAppID string `json:"linkedAppId"`
 	Name string `json:"name"`
 	OrgID string `json:"orgId"`
 	PermissionAssignments []map[string]interface{} `json:"permissionAssignments"`
@@ -435,7 +411,6 @@ type ActivatePersonalAccessTokenResponse struct {
 	IsActive bool `json:"isActive"`
 	Kind string `json:"kind"`
 	LinkedUserID string `json:"linkedUserId"`
-	LinkedAppID string `json:"linkedAppId"`
 	Name string `json:"name"`
 	OrgID string `json:"orgId"`
 	PermissionAssignments []map[string]interface{} `json:"permissionAssignments"`
@@ -451,7 +426,6 @@ type DeactivatePersonalAccessTokenResponse struct {
 	IsActive bool `json:"isActive"`
 	Kind string `json:"kind"`
 	LinkedUserID string `json:"linkedUserId"`
-	LinkedAppID string `json:"linkedAppId"`
 	Name string `json:"name"`
 	OrgID string `json:"orgId"`
 	PermissionAssignments []map[string]interface{} `json:"permissionAssignments"`
@@ -470,7 +444,6 @@ type CreateDelegatedRecoveryChallengeResponse struct {
 	User map[string]interface{} `json:"user"`
 	TemporaryAuthenticationToken string `json:"temporaryAuthenticationToken"`
 	Challenge string `json:"challenge"`
-	Rp *map[string]interface{} `json:"rp,omitempty"`
 	SupportedCredentialKinds map[string]interface{} `json:"supportedCredentialKinds"`
 	AuthenticatorSelection map[string]interface{} `json:"authenticatorSelection"`
 	Attestation string `json:"attestation"`
@@ -512,7 +485,6 @@ type CreateRecoveryChallengeResponse struct {
 	User map[string]interface{} `json:"user"`
 	TemporaryAuthenticationToken string `json:"temporaryAuthenticationToken"`
 	Challenge string `json:"challenge"`
-	Rp *map[string]interface{} `json:"rp,omitempty"`
 	SupportedCredentialKinds map[string]interface{} `json:"supportedCredentialKinds"`
 	AuthenticatorSelection map[string]interface{} `json:"authenticatorSelection"`
 	Attestation string `json:"attestation"`
@@ -552,7 +524,6 @@ type CreateDelegatedRegistrationChallengeResponse struct {
 	User map[string]interface{} `json:"user"`
 	TemporaryAuthenticationToken string `json:"temporaryAuthenticationToken"`
 	Challenge string `json:"challenge"`
-	Rp *map[string]interface{} `json:"rp,omitempty"`
 	SupportedCredentialKinds map[string]interface{} `json:"supportedCredentialKinds"`
 	AuthenticatorSelection map[string]interface{} `json:"authenticatorSelection"`
 	Attestation string `json:"attestation"`
@@ -574,7 +545,6 @@ type CreateRegistrationChallengeResponse struct {
 	User map[string]interface{} `json:"user"`
 	TemporaryAuthenticationToken string `json:"temporaryAuthenticationToken"`
 	Challenge string `json:"challenge"`
-	Rp *map[string]interface{} `json:"rp,omitempty"`
 	SupportedCredentialKinds map[string]interface{} `json:"supportedCredentialKinds"`
 	AuthenticatorSelection map[string]interface{} `json:"authenticatorSelection"`
 	Attestation string `json:"attestation"`
@@ -595,7 +565,6 @@ type CreateSocialRegistrationChallengeResponse struct {
 	User map[string]interface{} `json:"user"`
 	TemporaryAuthenticationToken string `json:"temporaryAuthenticationToken"`
 	Challenge string `json:"challenge"`
-	Rp *map[string]interface{} `json:"rp,omitempty"`
 	SupportedCredentialKinds map[string]interface{} `json:"supportedCredentialKinds"`
 	AuthenticatorSelection map[string]interface{} `json:"authenticatorSelection"`
 	Attestation string `json:"attestation"`

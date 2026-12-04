@@ -77,6 +77,22 @@ type ActivateWalletResponse struct {
 	Details map[string]interface{} `json:"details,omitempty"`
 }
 
+// Batch Get Wallet Assets
+type BatchGetWalletAssetsRequest struct {
+	WalletIDs []string `json:"walletIds,omitempty"`
+	Assets *string `json:"assets,omitempty"`
+	Tokens []map[string]interface{} `json:"tokens,omitempty"`
+	IncludeTotals *bool `json:"includeTotals,omitempty"`
+	PaginationToken *string `json:"paginationToken,omitempty"`
+}
+
+// Batch Get Wallet Assets
+type BatchGetWalletAssetsResponse struct {
+	Items []map[string]interface{} `json:"items"`
+	Totals []map[string]interface{} `json:"totals,omitempty"`
+	NextPageToken *string `json:"nextPageToken,omitempty"`
+}
+
 // List Bulk Wallet Jobs
 type ListBulkWalletJobsResponse struct {
 	Items []types.BulkWalletCreationJob `json:"items"`

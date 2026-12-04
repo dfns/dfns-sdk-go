@@ -130,30 +130,6 @@ func (c *DelegatedWebhooksClient) DeleteWebhookComplete(ctx context.Context, web
 	return &result, nil
 }
 
-// PingWebhookInit starts delegated user action signing for the pingWebhook operation.
-// It returns the challenge to sign out-of-band; pass the signed assertion to PingWebhookComplete
-// along with the same arguments given here.
-func (c *DelegatedWebhooksClient) PingWebhookInit(ctx context.Context, webhookID string) (*signer.UserActionChallenge, error) {
-	path := "/webhooks/" + url.PathEscape(webhookID) + "/ping"
-	return c.client.CreateUserActionChallenge(ctx, "POST", path, nil)
-}
-
-// PingWebhookComplete finishes delegated signing for the pingWebhook operation:
-// it submits the externally-signed challenge and issues the request. challengeID is the
-// ChallengeIdentifier from the PingWebhookInit challenge.
-func (c *DelegatedWebhooksClient) PingWebhookComplete(ctx context.Context, webhookID string, challengeID string, assertion *signer.CredentialAssertion) (*PingWebhookResponse, error) {
-	path := "/webhooks/" + url.PathEscape(webhookID) + "/ping"
-	userAction, err := c.client.CompleteUserActionSigning(ctx, challengeID, assertion)
-	if err != nil {
-		return nil, err
-	}
-	var result PingWebhookResponse
-	if err := c.client.DoWithUserActionToken(ctx, "POST", path, nil, &result, userAction); err != nil {
-		return nil, err
-	}
-	return &result, nil
-}
-
 // Retrieve a specific webhook event details by its ID.
 //   
 // <Warning>
@@ -193,6 +169,30 @@ func (c *DelegatedWebhooksClient) ListWebhookEvents(ctx context.Context, webhook
 	var result ListWebhookEventsResponse
 	err := c.client.Do(ctx, "GET", path, nil, &result, false)
 	if err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// PingWebhookInit starts delegated user action signing for the pingWebhook operation.
+// It returns the challenge to sign out-of-band; pass the signed assertion to PingWebhookComplete
+// along with the same arguments given here.
+func (c *DelegatedWebhooksClient) PingWebhookInit(ctx context.Context, webhookID string) (*signer.UserActionChallenge, error) {
+	path := "/webhooks/" + url.PathEscape(webhookID) + "/ping"
+	return c.client.CreateUserActionChallenge(ctx, "POST", path, nil)
+}
+
+// PingWebhookComplete finishes delegated signing for the pingWebhook operation:
+// it submits the externally-signed challenge and issues the request. challengeID is the
+// ChallengeIdentifier from the PingWebhookInit challenge.
+func (c *DelegatedWebhooksClient) PingWebhookComplete(ctx context.Context, webhookID string, challengeID string, assertion *signer.CredentialAssertion) (*PingWebhookResponse, error) {
+	path := "/webhooks/" + url.PathEscape(webhookID) + "/ping"
+	userAction, err := c.client.CompleteUserActionSigning(ctx, challengeID, assertion)
+	if err != nil {
+		return nil, err
+	}
+	var result PingWebhookResponse
+	if err := c.client.DoWithUserActionToken(ctx, "POST", path, nil, &result, userAction); err != nil {
 		return nil, err
 	}
 	return &result, nil

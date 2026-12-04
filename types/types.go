@@ -303,10 +303,9 @@ type CredentialKind string
 const (
 	CredentialKindFido2 CredentialKind = "Fido2"
 	CredentialKindKey CredentialKind = "Key"
-	CredentialKindPassword CredentialKind = "Password"
 	CredentialKindPasswordProtectedKey CredentialKind = "PasswordProtectedKey"
 	CredentialKindRecoveryKey CredentialKind = "RecoveryKey"
-	CredentialKindTotp CredentialKind = "Totp"
+	CredentialKindSessionKey CredentialKind = "SessionKey"
 )
 
 // Factor represents the factor type.
@@ -350,11 +349,9 @@ type FirstFactorItem string
 const (
 	FirstFactorItemFido2 FirstFactorItem = "Fido2"
 	FirstFactorItemKey FirstFactorItem = "Key"
-	FirstFactorItemPassword FirstFactorItem = "Password"
 	FirstFactorItemPasswordProtectedKey FirstFactorItem = "PasswordProtectedKey"
 	FirstFactorItemRecoveryKey FirstFactorItem = "RecoveryKey"
 	FirstFactorItemSessionKey FirstFactorItem = "SessionKey"
-	FirstFactorItemTotp FirstFactorItem = "Totp"
 )
 
 // SecondFactorItem represents the secondfactoritem type.
@@ -363,11 +360,9 @@ type SecondFactorItem string
 const (
 	SecondFactorItemFido2 SecondFactorItem = "Fido2"
 	SecondFactorItemKey SecondFactorItem = "Key"
-	SecondFactorItemPassword SecondFactorItem = "Password"
 	SecondFactorItemPasswordProtectedKey SecondFactorItem = "PasswordProtectedKey"
 	SecondFactorItemRecoveryKey SecondFactorItem = "RecoveryKey"
 	SecondFactorItemSessionKey SecondFactorItem = "SessionKey"
-	SecondFactorItemTotp SecondFactorItem = "Totp"
 )
 
 // AuthenticatorAttachment represents the authenticatorattachment type.
@@ -481,6 +476,15 @@ type Version int64
 
 const (
 	VersionN1 Version = 1
+)
+
+// Assets represents the assets type.
+type Assets string
+
+const (
+	AssetsNative Assets = "native"
+	AssetsVerified Assets = "verified"
+	AssetsAll Assets = "all"
 )
 
 // BulkWalletNetwork represents the bulkwalletnetwork type.
@@ -924,7 +928,6 @@ type PolicyApproval struct {
 type ChangeRequestRequester struct {
 	UserID string `json:"userId"`
 	TokenID *string `json:"tokenId,omitempty"`
-	AppID *string `json:"appId,omitempty"`
 }
 
 // Permission represents the Permission type.
@@ -1069,6 +1072,21 @@ type RecoveryKeyAttestation struct {
 	CredentialName *string `json:"credentialName,omitempty"`
 }
 
+// PersonalAccessToken represents the PersonalAccessToken type.
+type PersonalAccessToken struct {
+	AccessToken *string `json:"accessToken,omitempty"`
+	DateCreated string `json:"dateCreated"`
+	CredID string `json:"credId"`
+	IsActive bool `json:"isActive"`
+	Kind string `json:"kind"`
+	LinkedUserID string `json:"linkedUserId"`
+	Name string `json:"name"`
+	OrgID string `json:"orgId"`
+	PermissionAssignments []map[string]interface{} `json:"permissionAssignments"`
+	PublicKey string `json:"publicKey"`
+	TokenID string `json:"tokenId"`
+}
+
 // Credential represents the Credential type.
 type Credential struct {
 	Kind string `json:"kind"`
@@ -1080,22 +1098,6 @@ type Credential struct {
 	PublicKey string `json:"publicKey"`
 	RelyingPartyID string `json:"relyingPartyId"`
 	Origin string `json:"origin"`
-}
-
-// PersonalAccessToken represents the PersonalAccessToken type.
-type PersonalAccessToken struct {
-	AccessToken *string `json:"accessToken,omitempty"`
-	DateCreated string `json:"dateCreated"`
-	CredID string `json:"credId"`
-	IsActive bool `json:"isActive"`
-	Kind string `json:"kind"`
-	LinkedUserID string `json:"linkedUserId"`
-	LinkedAppID string `json:"linkedAppId"`
-	Name string `json:"name"`
-	OrgID string `json:"orgId"`
-	PermissionAssignments []map[string]interface{} `json:"permissionAssignments"`
-	PublicKey string `json:"publicKey"`
-	TokenID string `json:"tokenId"`
 }
 
 // AuditLog represents the AuditLog type.
