@@ -87,17 +87,6 @@ func (c *WebhooksClient) DeleteWebhook(ctx context.Context, webhookID string) (*
 	return &result, nil
 }
 
-// This endpoint is meant for webhook setup and troubleshooting. Calling the endpoint will trigger a fake test event that will be pushed to the webhook URL. The fake event will not be saved and not appear in further requests to Webhook Events.
-func (c *WebhooksClient) PingWebhook(ctx context.Context, webhookID string) (*PingWebhookResponse, error) {
-	path := "/webhooks/" + url.PathEscape(webhookID) + "/ping"
-	var result PingWebhookResponse
-	err := c.client.Do(ctx, "POST", path, nil, &result, true)
-	if err != nil {
-		return nil, err
-	}
-	return &result, nil
-}
-
 // Retrieve a specific webhook event details by its ID.
 //   
 // <Warning>
@@ -136,6 +125,17 @@ func (c *WebhooksClient) ListWebhookEvents(ctx context.Context, webhookID string
 	}
 	var result ListWebhookEventsResponse
 	err := c.client.Do(ctx, "GET", path, nil, &result, false)
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// This endpoint is meant for webhook setup and troubleshooting. Calling the endpoint will trigger a fake test event that will be pushed to the webhook URL. The fake event will not be saved and not appear in further requests to Webhook Events.
+func (c *WebhooksClient) PingWebhook(ctx context.Context, webhookID string) (*PingWebhookResponse, error) {
+	path := "/webhooks/" + url.PathEscape(webhookID) + "/ping"
+	var result PingWebhookResponse
+	err := c.client.Do(ctx, "POST", path, nil, &result, true)
 	if err != nil {
 		return nil, err
 	}

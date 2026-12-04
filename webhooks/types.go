@@ -73,12 +73,6 @@ type DeleteWebhookResponse struct {
 	Deleted string `json:"deleted"`
 }
 
-// Ping Webhook
-type PingWebhookResponse struct {
-	Status string `json:"status"`
-	ErrorType *string `json:"error,omitempty"`
-}
-
 // Get Webhook Event
 type GetWebhookEventResponse struct {
 	ID string `json:"id"`
@@ -102,4 +96,10 @@ type ListWebhookEventsQuery struct {
 	DeliveryFailed *string `json:"deliveryFailed,omitempty"`
 	Limit *int64 `json:"limit,omitempty"`
 	PaginationToken *string `json:"paginationToken,omitempty"`
+}
+
+// Ping Webhook
+type PingWebhookResponse struct {
+	Status string `json:"status"`
+	ErrorType *string `json:"error,omitempty"`
 }

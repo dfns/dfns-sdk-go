@@ -59,6 +59,19 @@ func (c *WalletsClient) ActivateWallet(ctx context.Context, walletID string, bod
 	return &result, nil
 }
 
+// Returns the stored balances of your organization's wallets: the wallets you name in `walletIds`, up to 1,000 a call, or without `walletIds` every active wallet, page by page.
+// 
+// **Items.** An item carries the wallet's `walletId`, `network` and `assets`, in the order of `walletIds`, or oldest wallet first without it. Wallets that belong to a vault are included. An id is left out when no wallet of your organization has it, when the wallet is archived, or when the wallet was created in the last few seconds, so match items by `walletId`, never by position.
+func (c *WalletsClient) BatchGetWalletAssets(ctx context.Context, body BatchGetWalletAssetsRequest) (*BatchGetWalletAssetsResponse, error) {
+	path := "/wallets/assets/batch-get"
+	var result BatchGetWalletAssetsResponse
+	err := c.client.Do(ctx, "POST", path, body, &result, false)
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
 // List the org bulk wallet creation jobs, most recent first, with progress and status.
 func (c *WalletsClient) ListBulkWalletJobs(ctx context.Context, query *ListBulkWalletJobsQuery) (*ListBulkWalletJobsResponse, error) {
 	path := "/wallets/bulk-create"
