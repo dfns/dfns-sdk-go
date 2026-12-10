@@ -142,6 +142,18 @@ type CreateCredentialWithCodeResponse struct {
 	Origin string `json:"origin"`
 }
 
+// Release Password Protected Key
+type ReleasePasswordProtectedKeyRequest struct {
+	ChallengeIdentifier string `json:"challengeIdentifier"`
+	Proofs []map[string]interface{} `json:"proofs"`
+}
+
+// Release Password Protected Key
+type ReleasePasswordProtectedKeyResponse struct {
+	CredID string `json:"credId"`
+	EncryptedPrivateKey string `json:"encryptedPrivateKey"`
+}
+
 // Create Login Challenge
 type CreateLoginChallengeRequest struct {
 	Username *string `json:"username,omitempty"`
@@ -311,6 +323,12 @@ type InitiateSsoLoginRequest = SsoLoginInitRequest
 
 // Deprecated: use SsoLoginInitResponse instead.
 type InitiateSsoLoginResponse = SsoLoginInitResponse
+
+// Create Secrets Import Session
+type CreateSecretsImportSessionResponse struct {
+	PublicKey string `json:"publicKey"`
+	ProtectedHeader map[string]interface{} `json:"protectedHeader"`
+}
 
 // Exchange Access Token
 type ExchangeAccessTokenRequest struct {
