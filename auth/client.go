@@ -187,6 +187,19 @@ func (c *AuthClient) CreateCredentialWithCode(ctx context.Context, body CreateCr
 	return &result, nil
 }
 
+// Returns the encrypted private key of a version 2 password-protected key against a proof of the password, to sign a login or a user action challenge.
+// 
+// Each proof is `HMAC-SHA256(passwordVerifier, challengeIdentifier)`, where `passwordVerifier` is derived from the password and the `salt` returned in the challenge, sealed in a secrets import session (Create Secrets Import Session).
+func (c *AuthClient) ReleasePasswordProtectedKey(ctx context.Context, body ReleasePasswordProtectedKeyRequest) (*ReleasePasswordProtectedKeyResponse, error) {
+	path := "/auth/credentials/ppk/release"
+	var result ReleasePasswordProtectedKeyResponse
+	err := c.client.Do(ctx, "POST", path, body, &result, false)
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
 // Start a user login session, returning a challenge that will be used to verify the user's identity.
 // 
 // If the user has a credential of kind `PasswordProtectedKey` a temporary one time code needs to be passed in the `loginCode` field.
@@ -345,6 +358,19 @@ func (c *AuthClient) SsoLoginInit(ctx context.Context, body SsoLoginInitRequest)
 // Deprecated: use SsoLoginInit instead.
 func (c *AuthClient) InitiateSsoLogin(ctx context.Context, body SsoLoginInitRequest) (*SsoLoginInitResponse, error) {
 	return c.SsoLoginInit(ctx, body)
+}
+
+// Starts a session to import secrets, that will be encrypted in-transit. Authentication is optional.
+// 
+// With a valid access token, the session is bound to its user, and its secrets are accepted where that user sends sealed secrets, such as org or tenant settings. Without a token, or with an invalid or expired one, the session is bound to no user (`bindings.userId` is `null`).
+func (c *AuthClient) CreateSecretsImportSession(ctx context.Context) (*CreateSecretsImportSessionResponse, error) {
+	path := "/auth/secrets/import-sessions"
+	var result CreateSecretsImportSessionResponse
+	err := c.client.Do(ctx, "POST", path, nil, &result, false)
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
 }
 
 // Only for TenantUsers - Exchanges the current user access token, for an org-bound or tenant-bound token. The user must have access to the target org / tenant. The new access token expiration won't exceed the current token's one.
