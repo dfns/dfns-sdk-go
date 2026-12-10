@@ -45,14 +45,18 @@ func newRecordingClient(t *testing.T, recorded *[]recordedRequest) *ExchangesCli
 
 	// User-action signing handshake (POST /auth/action/init then POST /auth/action).
 	mux.HandleFunc("/auth/action/init", func(w http.ResponseWriter, _ *http.Request) {
-		_ = json.NewEncoder(w).Encode(map[string]any{
+		if err := json.NewEncoder(w).Encode(map[string]any{
 			"challengeIdentifier": "challenge-1",
 			"challenge":           "challenge-value",
 			"allowCredentials":    map[string]any{"key": []any{}, "webauthn": []any{}},
-		})
+		}); err != nil {
+			t.Errorf("encode response: %v", err)
+		}
 	})
 	mux.HandleFunc("/auth/action", func(w http.ResponseWriter, _ *http.Request) {
-		_ = json.NewEncoder(w).Encode(map[string]any{"userAction": "user-action-token"})
+		if err := json.NewEncoder(w).Encode(map[string]any{"userAction": "user-action-token"}); err != nil {
+			t.Errorf("encode response: %v", err)
+		}
 	})
 
 	// The actual endpoint under test. Record what the SDK sent, then return a
@@ -64,13 +68,16 @@ func newRecordingClient(t *testing.T, recorded *[]recordedRequest) *ExchangesCli
 			path:   r.URL.Path,
 			body:   string(body),
 		})
-		_ = json.NewEncoder(w).Encode(map[string]any{
+
+		if err := json.NewEncoder(w).Encode(map[string]any{
 			"id":         "dp-1",
 			"exchangeId": "ex-1",
 			"accountId":  "acc-1",
 			"kind":       "Deposit",
 			"walletId":   "wa-1",
-		})
+		}); err != nil {
+			t.Errorf("encode response: %v", err)
+		}
 	})
 
 	server := httptest.NewTLSServer(mux)
