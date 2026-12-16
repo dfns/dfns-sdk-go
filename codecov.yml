@@ -24,6 +24,7 @@ ignore:
   - "staking/**"
   - "swaps/**"
   - "vaults/**"
+  - "verifiedassets/**"
   - "wallets/**"
   - "webhooks/**"
   - "types/**"
