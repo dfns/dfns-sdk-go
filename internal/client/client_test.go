@@ -119,7 +119,10 @@ func TestDo_GET_Success(t *testing.T) {
 
 	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]string{"id": "123"})
+
+		if err := json.NewEncoder(w).Encode(map[string]string{"id": "123"}); err != nil {
+			t.Errorf("encode response: %v", err)
+		}
 	}))
 	defer server.Close()
 
@@ -376,10 +379,13 @@ func TestDo_RequiresSignature_FullFlow(t *testing.T) {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/auth/action/init", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(signer.UserActionChallenge{
+
+		if err := json.NewEncoder(w).Encode(signer.UserActionChallenge{
 			ChallengeIdentifier: "challenge-123",
 			Challenge:           "dGVzdC1jaGFsbGVuZ2U",
-		})
+		}); err != nil {
+			t.Errorf("encode response: %v", err)
+		}
 	})
 	mux.HandleFunc("/auth/action", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -467,10 +473,13 @@ func TestDo_RequiresSignature_SignerError(t *testing.T) {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/auth/action/init", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(signer.UserActionChallenge{
+
+		if err := json.NewEncoder(w).Encode(signer.UserActionChallenge{
 			ChallengeIdentifier: "challenge-123",
 			Challenge:           "dGVzdA",
-		})
+		}); err != nil {
+			t.Errorf("encode response: %v", err)
+		}
 	})
 
 	server := httptest.NewTLSServer(mux)
@@ -496,10 +505,13 @@ func TestDo_RequiresSignature_CompleteFailure(t *testing.T) {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/auth/action/init", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(signer.UserActionChallenge{
+
+		if err := json.NewEncoder(w).Encode(signer.UserActionChallenge{
 			ChallengeIdentifier: "challenge-123",
 			Challenge:           "dGVzdA",
-		})
+		}); err != nil {
+			t.Errorf("encode response: %v", err)
+		}
 	})
 	mux.HandleFunc("/auth/action", func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
@@ -731,10 +743,13 @@ func TestDoMultipart_RequiresSignature_FullFlow(t *testing.T) {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/auth/action/init", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(signer.UserActionChallenge{
+
+		if err := json.NewEncoder(w).Encode(signer.UserActionChallenge{
 			ChallengeIdentifier: "challenge-123",
 			Challenge:           "dGVzdC1jaGFsbGVuZ2U",
-		})
+		}); err != nil {
+			t.Errorf("encode response: %v", err)
+		}
 	})
 	mux.HandleFunc("/auth/action", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -871,10 +886,13 @@ func TestDoMultipart_SignerError(t *testing.T) {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/auth/action/init", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(signer.UserActionChallenge{
+
+		if err := json.NewEncoder(w).Encode(signer.UserActionChallenge{
 			ChallengeIdentifier: "challenge-123",
 			Challenge:           "dGVzdC1jaGFsbGVuZ2U",
-		})
+		}); err != nil {
+			t.Errorf("encode response: %v", err)
+		}
 	})
 
 	server := httptest.NewTLSServer(mux)
@@ -1363,7 +1381,10 @@ func TestDelegatedFlow_EndToEnd(t *testing.T) {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/auth/action/init", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(signer.UserActionChallenge{ChallengeIdentifier: "ch-1", Challenge: "dGVzdA"})
+
+		if err := json.NewEncoder(w).Encode(signer.UserActionChallenge{ChallengeIdentifier: "ch-1", Challenge: "dGVzdA"}); err != nil {
+			t.Errorf("encode response: %v", err)
+		}
 	})
 	mux.HandleFunc("/auth/action", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
