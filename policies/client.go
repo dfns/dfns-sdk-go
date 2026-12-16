@@ -53,6 +53,11 @@ func (c *PoliciesClient) DeletePolicy(ctx context.Context, policyID string) (int
 	return result, nil
 }
 
+// Deprecated: use DeletePolicy instead.
+func (c *PoliciesClient) ArchivePolicy(ctx context.Context, policyID string) (interface{}, error) {
+	return c.DeletePolicy(ctx, policyID)
+}
+
 // Approve or Reject an Approval request.
 func (c *PoliciesClient) CreateApprovalDecision(ctx context.Context, approvalID string, body CreateApprovalDecisionRequest) (*CreateApprovalDecisionResponse, error) {
 	path := "/v2/policy-approvals/" + url.PathEscape(approvalID) + "/decisions"

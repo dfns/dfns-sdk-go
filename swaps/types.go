@@ -59,6 +59,12 @@ type RequestSwapQuoteResponse struct {
 	Requester types.Requester `json:"requester"`
 }
 
+// Deprecated: use RequestSwapQuoteRequest instead.
+type CreateSwapQuoteRequest = RequestSwapQuoteRequest
+
+// Deprecated: use RequestSwapQuoteResponse instead.
+type CreateSwapQuoteResponse = RequestSwapQuoteResponse
+
 // Get Swap
 type GetSwapResponse struct {
 	ID string `json:"id"`

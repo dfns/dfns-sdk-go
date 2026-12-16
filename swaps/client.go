@@ -65,6 +65,11 @@ func (c *SwapsClient) RequestSwapQuote(ctx context.Context, body RequestSwapQuot
 	return &result, nil
 }
 
+// Deprecated: use RequestSwapQuote instead.
+func (c *SwapsClient) CreateSwapQuote(ctx context.Context, body RequestSwapQuoteRequest) (*RequestSwapQuoteResponse, error) {
+	return c.RequestSwapQuote(ctx, body)
+}
+
 // Get details of a specific swap by its ID
 func (c *SwapsClient) GetSwap(ctx context.Context, swapID string) (*GetSwapResponse, error) {
 	path := "/swaps/" + url.PathEscape(swapID)

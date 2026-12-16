@@ -91,6 +91,11 @@ func (c *DelegatedPayoutsClient) RequestPayoutQuote(ctx context.Context, body Re
 	return &result, nil
 }
 
+// Deprecated: use RequestPayoutQuote instead.
+func (c *DelegatedPayoutsClient) CreatePayoutQuote(ctx context.Context, body RequestPayoutQuoteRequest) (*RequestPayoutQuoteResponse, error) {
+	return c.RequestPayoutQuote(ctx, body)
+}
+
 // Retrieve the current status of a payout by its ID.
 func (c *DelegatedPayoutsClient) GetPayout(ctx context.Context, payoutID string) (interface{}, error) {
 	path := "/payouts/" + url.PathEscape(payoutID)

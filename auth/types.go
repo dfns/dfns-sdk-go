@@ -48,6 +48,7 @@ type ListAuditLogsQuery struct {
 type GetAuditLogResponse struct {
 	ID interface{} `json:"id"`
 	Action string `json:"action"`
+	PayloadRedacted bool `json:"payloadRedacted"`
 	ActionToken string `json:"actionToken"`
 	UserID interface{} `json:"userId"`
 	Username interface{} `json:"username"`
@@ -99,6 +100,9 @@ type ActivateCredentialResponse struct {
 type DeleteCredentialResponse struct {
 }
 
+// Deprecated: use DeleteCredentialResponse instead.
+type ArchiveCredentialResponse = DeleteCredentialResponse
+
 // Deactivate Credential
 type DeactivateCredentialRequest struct {
 	CredentialUUID string `json:"credentialUuid"`
@@ -140,6 +144,18 @@ type CreateCredentialWithCodeResponse struct {
 	PublicKey string `json:"publicKey"`
 	RelyingPartyID string `json:"relyingPartyId"`
 	Origin string `json:"origin"`
+}
+
+// Release Password Protected Key
+type ReleasePasswordProtectedKeyRequest struct {
+	ChallengeIdentifier string `json:"challengeIdentifier"`
+	Proofs []map[string]interface{} `json:"proofs"`
+}
+
+// Release Password Protected Key
+type ReleasePasswordProtectedKeyResponse struct {
+	CredID string `json:"credId"`
+	EncryptedPrivateKey string `json:"encryptedPrivateKey"`
 }
 
 // Create Login Challenge
@@ -312,6 +328,12 @@ type InitiateSsoLoginRequest = SsoLoginInitRequest
 // Deprecated: use SsoLoginInitResponse instead.
 type InitiateSsoLoginResponse = SsoLoginInitResponse
 
+// Create Secrets Import Session
+type CreateSecretsImportSessionResponse struct {
+	PublicKey string `json:"publicKey"`
+	ProtectedHeader map[string]interface{} `json:"protectedHeader"`
+}
+
 // Exchange Access Token
 type ExchangeAccessTokenRequest struct {
 	Target string `json:"target"`
@@ -341,6 +363,7 @@ type CreatePersonalAccessTokenRequest struct {
 type CreatePersonalAccessTokenResponse struct {
 	AccessToken string `json:"accessToken"`
 	DateCreated string `json:"dateCreated"`
+	DateExpires *string `json:"dateExpires,omitempty"`
 	CredID string `json:"credId"`
 	IsActive bool `json:"isActive"`
 	Kind string `json:"kind"`
@@ -356,6 +379,7 @@ type CreatePersonalAccessTokenResponse struct {
 type GetPersonalAccessTokenResponse struct {
 	AccessToken *string `json:"accessToken,omitempty"`
 	DateCreated string `json:"dateCreated"`
+	DateExpires *string `json:"dateExpires,omitempty"`
 	CredID string `json:"credId"`
 	IsActive bool `json:"isActive"`
 	Kind string `json:"kind"`
@@ -377,6 +401,7 @@ type UpdatePersonalAccessTokenRequest struct {
 type UpdatePersonalAccessTokenResponse struct {
 	AccessToken *string `json:"accessToken,omitempty"`
 	DateCreated string `json:"dateCreated"`
+	DateExpires *string `json:"dateExpires,omitempty"`
 	CredID string `json:"credId"`
 	IsActive bool `json:"isActive"`
 	Kind string `json:"kind"`
@@ -392,6 +417,7 @@ type UpdatePersonalAccessTokenResponse struct {
 type DeletePersonalAccessTokenResponse struct {
 	AccessToken *string `json:"accessToken,omitempty"`
 	DateCreated string `json:"dateCreated"`
+	DateExpires *string `json:"dateExpires,omitempty"`
 	CredID string `json:"credId"`
 	IsActive bool `json:"isActive"`
 	Kind string `json:"kind"`
@@ -403,10 +429,14 @@ type DeletePersonalAccessTokenResponse struct {
 	TokenID string `json:"tokenId"`
 }
 
+// Deprecated: use DeletePersonalAccessTokenResponse instead.
+type ArchivePersonalAccessTokenResponse = DeletePersonalAccessTokenResponse
+
 // Activate Personal Access Token
 type ActivatePersonalAccessTokenResponse struct {
 	AccessToken *string `json:"accessToken,omitempty"`
 	DateCreated string `json:"dateCreated"`
+	DateExpires *string `json:"dateExpires,omitempty"`
 	CredID string `json:"credId"`
 	IsActive bool `json:"isActive"`
 	Kind string `json:"kind"`
@@ -422,6 +452,7 @@ type ActivatePersonalAccessTokenResponse struct {
 type DeactivatePersonalAccessTokenResponse struct {
 	AccessToken *string `json:"accessToken,omitempty"`
 	DateCreated string `json:"dateCreated"`
+	DateExpires *string `json:"dateExpires,omitempty"`
 	CredID string `json:"credId"`
 	IsActive bool `json:"isActive"`
 	Kind string `json:"kind"`
@@ -676,6 +707,12 @@ type DeleteServiceAccountQuery struct {
 	Force *interface{} `json:"force,omitempty"`
 }
 
+// Deprecated: use DeleteServiceAccountResponse instead.
+type ArchiveServiceAccountResponse = DeleteServiceAccountResponse
+
+// Deprecated: use DeleteServiceAccountQuery instead.
+type ArchiveServiceAccountQuery = DeleteServiceAccountQuery
+
 // Activate Service Account
 type ActivateServiceAccountResponse struct {
 	UserInfo map[string]interface{} `json:"userInfo"`
@@ -815,6 +852,9 @@ type DeleteUserResponse struct {
 	IsSSORequired bool `json:"isSSORequired"`
 	PermissionAssignments []map[string]interface{} `json:"permissionAssignments"`
 }
+
+// Deprecated: use DeleteUserResponse instead.
+type ArchiveUserResponse = DeleteUserResponse
 
 // List Users
 type ListUsersResponse struct {

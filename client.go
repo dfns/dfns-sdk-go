@@ -20,6 +20,7 @@ import (
 	"github.com/dfns/dfns-sdk-go/v2/swaps"
 	"github.com/dfns/dfns-sdk-go/v2/tenant"
 	"github.com/dfns/dfns-sdk-go/v2/vaults"
+	"github.com/dfns/dfns-sdk-go/v2/verifiedassets"
 	"github.com/dfns/dfns-sdk-go/v2/wallets"
 	"github.com/dfns/dfns-sdk-go/v2/webhooks"
 )
@@ -51,6 +52,7 @@ type Client struct {
 	Swaps *swaps.SwapsClient
 	Tenant *tenant.TenantClient
 	Vaults *vaults.VaultsClient
+	VerifiedAssets *verifiedassets.VerifiedAssetsClient
 	Wallets *wallets.WalletsClient
 	Webhooks *webhooks.WebhooksClient
 }
@@ -80,6 +82,7 @@ func NewClient(opts Options) (*Client, error) {
 		Swaps: swaps.NewSwapsClient(c),
 		Tenant: tenant.NewTenantClient(c),
 		Vaults: vaults.NewVaultsClient(c),
+		VerifiedAssets: verifiedassets.NewVerifiedAssetsClient(c),
 		Wallets: wallets.NewWalletsClient(c),
 		Webhooks: webhooks.NewWebhooksClient(c),
 	}, nil

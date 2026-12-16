@@ -11,6 +11,9 @@ type EstimateFeesQuery struct {
 	Network string `json:"network"`
 }
 
+// Deprecated: use EstimateFeesQuery instead.
+type GetFeesQuery = EstimateFeesQuery
+
 // Call Function
 type CallFunctionRequest struct {
 	Contract string `json:"contract"`

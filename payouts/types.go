@@ -31,6 +31,12 @@ type RequestPayoutQuoteResponse struct {
 	Quotes []map[string]interface{} `json:"quotes"`
 }
 
+// Deprecated: use RequestPayoutQuoteRequest instead.
+type CreatePayoutQuoteRequest = RequestPayoutQuoteRequest
+
+// Deprecated: use RequestPayoutQuoteResponse instead.
+type CreatePayoutQuoteResponse = RequestPayoutQuoteResponse
+
 // CreatePayoutActionRequest represents the request body for the createPayoutAction operation.
 type CreatePayoutActionRequest = any
 
