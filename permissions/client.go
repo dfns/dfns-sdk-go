@@ -104,6 +104,11 @@ func (c *PermissionsClient) AssignPermission(ctx context.Context, permissionID s
 	return &result, nil
 }
 
+// Deprecated: use AssignPermission instead.
+func (c *PermissionsClient) CreateAssignment(ctx context.Context, permissionID string, body AssignPermissionRequest) (*AssignPermissionResponse, error) {
+	return c.AssignPermission(ctx, permissionID, body)
+}
+
 // Lists all permissions (roles) in the organization.
 func (c *PermissionsClient) ListPermissions(ctx context.Context, query *ListPermissionsQuery) (*ListPermissionsResponse, error) {
 	path := "/permissions"
@@ -142,4 +147,9 @@ func (c *PermissionsClient) CreatePermission(ctx context.Context, body CreatePer
 func (c *PermissionsClient) RevokePermission(ctx context.Context, permissionID string, assignmentID string, body RevokePermissionRequest) error {
 	path := "/permissions/" + url.PathEscape(permissionID) + "/assignments/" + url.PathEscape(assignmentID)
 	return c.client.Do(ctx, "DELETE", path, body, nil, true)
+}
+
+// Deprecated: use RevokePermission instead.
+func (c *PermissionsClient) DeleteAssignment(ctx context.Context, permissionID string, assignmentID string, body RevokePermissionRequest) error {
+	return c.RevokePermission(ctx, permissionID, assignmentID, body)
 }

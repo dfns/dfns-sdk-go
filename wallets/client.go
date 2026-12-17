@@ -179,6 +179,11 @@ func (c *WalletsClient) SignAndBroadcastTransaction(ctx context.Context, walletI
 	return &result, nil
 }
 
+// Deprecated: use SignAndBroadcastTransaction instead.
+func (c *WalletsClient) BroadcastTransaction(ctx context.Context, walletID string, body SignAndBroadcastTransactionRequest) (*SignAndBroadcastTransactionResponse, error) {
+	return c.SignAndBroadcastTransaction(ctx, walletID, body)
+}
+
 // Cancels an EVM transaction by creating a replacement transaction with the same nonce. The new transaction sends 0 value to the same address, effectively nullifying the original transaction.
 //   
 //   This endpoint works for:

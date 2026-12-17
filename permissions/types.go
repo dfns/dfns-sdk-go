@@ -87,6 +87,12 @@ type AssignPermissionResponse struct {
 	DateUpdated string `json:"dateUpdated"`
 }
 
+// Deprecated: use AssignPermissionRequest instead.
+type CreateAssignmentRequest = AssignPermissionRequest
+
+// Deprecated: use AssignPermissionResponse instead.
+type CreateAssignmentResponse = AssignPermissionResponse
+
 // List Permissions
 type ListPermissionsResponse struct {
 	Items []map[string]interface{} `json:"items"`
@@ -121,3 +127,6 @@ type CreatePermissionResponse struct {
 type RevokePermissionRequest struct {
 	Force *bool `json:"force,omitempty"`
 }
+
+// Deprecated: use RevokePermissionRequest instead.
+type DeleteAssignmentRequest = RevokePermissionRequest

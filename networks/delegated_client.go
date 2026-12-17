@@ -44,6 +44,11 @@ func (c *DelegatedNetworksClient) EstimateFees(ctx context.Context, query *Estim
 	return result, nil
 }
 
+// Deprecated: use EstimateFees instead.
+func (c *DelegatedNetworksClient) GetFees(ctx context.Context, query *EstimateFeesQuery) (interface{}, error) {
+	return c.EstimateFees(ctx, query)
+}
+
 // Call a read-only function on a smart contract. In Solidity, these are functions with the state mutability set to `view`.
 // 
 //   <Note>

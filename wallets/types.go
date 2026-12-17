@@ -191,6 +191,12 @@ type SignAndBroadcastTransactionResponse struct {
 	Details map[string]interface{} `json:"details,omitempty"`
 }
 
+// Deprecated: use SignAndBroadcastTransactionRequest instead.
+type BroadcastTransactionRequest = SignAndBroadcastTransactionRequest
+
+// Deprecated: use SignAndBroadcastTransactionResponse instead.
+type BroadcastTransactionResponse = SignAndBroadcastTransactionResponse
+
 // Cancel Transaction
 type CancelTransactionResponse struct {
 	ID string `json:"id"`

@@ -137,6 +137,11 @@ func (c *AuthClient) DeleteCredential(ctx context.Context, credentialUUID string
 	return &result, nil
 }
 
+// Deprecated: use DeleteCredential instead.
+func (c *AuthClient) ArchiveCredential(ctx context.Context, credentialUUID string) (*DeleteCredentialResponse, error) {
+	return c.DeleteCredential(ctx, credentialUUID)
+}
+
 // Deactivates a credential that was previously active. If the credential is already deactivated no action is taken.
 func (c *AuthClient) DeactivateCredential(ctx context.Context, body DeactivateCredentialRequest) (*DeactivateCredentialResponse, error) {
 	path := "/auth/credentials/deactivate"
@@ -180,6 +185,19 @@ func (c *AuthClient) CreateCredentialChallengeWithCode(ctx context.Context, body
 func (c *AuthClient) CreateCredentialWithCode(ctx context.Context, body CreateCredentialWithCodeRequest) (*CreateCredentialWithCodeResponse, error) {
 	path := "/auth/credentials/code/verify"
 	var result CreateCredentialWithCodeResponse
+	err := c.client.Do(ctx, "POST", path, body, &result, false)
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// Returns the encrypted private key of a version 2 password-protected key against a proof of the password, to sign a login or a user action challenge.
+// 
+// Each proof is `HMAC-SHA256(passwordVerifier, challengeIdentifier)`, where `passwordVerifier` is derived from the password and the `salt` returned in the challenge, sealed in a secrets import session (Create Secrets Import Session).
+func (c *AuthClient) ReleasePasswordProtectedKey(ctx context.Context, body ReleasePasswordProtectedKeyRequest) (*ReleasePasswordProtectedKeyResponse, error) {
+	path := "/auth/credentials/ppk/release"
+	var result ReleasePasswordProtectedKeyResponse
 	err := c.client.Do(ctx, "POST", path, body, &result, false)
 	if err != nil {
 		return nil, err
@@ -347,6 +365,19 @@ func (c *AuthClient) InitiateSsoLogin(ctx context.Context, body SsoLoginInitRequ
 	return c.SsoLoginInit(ctx, body)
 }
 
+// Starts a session to import secrets, that will be encrypted in-transit. Authentication is optional.
+// 
+// With a valid access token, the session is bound to its user, and its secrets are accepted where that user sends sealed secrets, such as org or tenant settings. Without a token, or with an invalid or expired one, the session is bound to no user (`bindings.userId` is `null`).
+func (c *AuthClient) CreateSecretsImportSession(ctx context.Context) (*CreateSecretsImportSessionResponse, error) {
+	path := "/auth/secrets/import-sessions"
+	var result CreateSecretsImportSessionResponse
+	err := c.client.Do(ctx, "POST", path, nil, &result, false)
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
 // Only for TenantUsers - Exchanges the current user access token, for an org-bound or tenant-bound token. The user must have access to the target org / tenant. The new access token expiration won't exceed the current token's one.
 func (c *AuthClient) ExchangeAccessToken(ctx context.Context, body ExchangeAccessTokenRequest) (*ExchangeAccessTokenResponse, error) {
 	path := "/auth/tokens"
@@ -411,6 +442,11 @@ func (c *AuthClient) DeletePersonalAccessToken(ctx context.Context, tokenID stri
 		return nil, err
 	}
 	return &result, nil
+}
+
+// Deprecated: use DeletePersonalAccessToken instead.
+func (c *AuthClient) ArchivePersonalAccessToken(ctx context.Context, tokenID string) (*DeletePersonalAccessTokenResponse, error) {
+	return c.DeletePersonalAccessToken(ctx, tokenID)
 }
 
 // Activate a specific Personal Access Token.
@@ -649,6 +685,11 @@ func (c *AuthClient) DeleteServiceAccount(ctx context.Context, serviceAccountID 
 	return &result, nil
 }
 
+// Deprecated: use DeleteServiceAccount instead.
+func (c *AuthClient) ArchiveServiceAccount(ctx context.Context, serviceAccountID string, query *DeleteServiceAccountQuery) (*DeleteServiceAccountResponse, error) {
+	return c.DeleteServiceAccount(ctx, serviceAccountID, query)
+}
+
 // Re-activate a previously deactivated Service Account. New Service Accounts are active as soon as they are created, so this is only needed after a Service Account has been deactivated.
 func (c *AuthClient) ActivateServiceAccount(ctx context.Context, serviceAccountID string) (*ActivateServiceAccountResponse, error) {
 	path := "/auth/service-accounts/" + url.PathEscape(serviceAccountID) + "/activate"
@@ -746,6 +787,11 @@ func (c *AuthClient) DeleteUser(ctx context.Context, userID string) (*DeleteUser
 		return nil, err
 	}
 	return &result, nil
+}
+
+// Deprecated: use DeleteUser instead.
+func (c *AuthClient) ArchiveUser(ctx context.Context, userID string) (*DeleteUserResponse, error) {
+	return c.DeleteUser(ctx, userID)
 }
 
 // List all Users in your organization.

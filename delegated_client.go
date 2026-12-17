@@ -20,6 +20,7 @@ import (
 	"github.com/dfns/dfns-sdk-go/v2/swaps"
 	"github.com/dfns/dfns-sdk-go/v2/tenant"
 	"github.com/dfns/dfns-sdk-go/v2/vaults"
+	"github.com/dfns/dfns-sdk-go/v2/verifiedassets"
 	"github.com/dfns/dfns-sdk-go/v2/wallets"
 	"github.com/dfns/dfns-sdk-go/v2/webhooks"
 )
@@ -45,6 +46,7 @@ type DelegatedClient struct {
 	Swaps *swaps.DelegatedSwapsClient
 	Tenant *tenant.DelegatedTenantClient
 	Vaults *vaults.DelegatedVaultsClient
+	VerifiedAssets *verifiedassets.DelegatedVerifiedAssetsClient
 	Wallets *wallets.DelegatedWalletsClient
 	Webhooks *webhooks.DelegatedWebhooksClient
 }
@@ -75,6 +77,7 @@ func NewDelegatedClient(opts Options) (*DelegatedClient, error) {
 		Swaps: swaps.NewDelegatedSwapsClient(c),
 		Tenant: tenant.NewDelegatedTenantClient(c),
 		Vaults: vaults.NewDelegatedVaultsClient(c),
+		VerifiedAssets: verifiedassets.NewDelegatedVerifiedAssetsClient(c),
 		Wallets: wallets.NewDelegatedWalletsClient(c),
 		Webhooks: webhooks.NewDelegatedWebhooksClient(c),
 	}, nil

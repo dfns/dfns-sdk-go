@@ -724,6 +724,17 @@ type Requester struct {
 	TokenID *string `json:"tokenId,omitempty"`
 }
 
+// Token registered by the org as verified.
+type VerifiedAsset struct {
+	ID string `json:"id"`
+	Network Network `json:"network"`
+	Tid string `json:"tid"`
+	Address *string `json:"address,omitempty"`
+	Name string `json:"name"`
+	Symbol *string `json:"symbol,omitempty"`
+	DateCreated string `json:"dateCreated"`
+}
+
 // Request to release quarantined funds into the available balance. Executed immediately unless a policy requires approval, in which case it stays Pending until the approval resolves.
 type VaultReleaseQuarantineRequest struct {
 	ID string `json:"id"`
@@ -1076,6 +1087,7 @@ type RecoveryKeyAttestation struct {
 type PersonalAccessToken struct {
 	AccessToken *string `json:"accessToken,omitempty"`
 	DateCreated string `json:"dateCreated"`
+	DateExpires *string `json:"dateExpires,omitempty"`
 	CredID string `json:"credId"`
 	IsActive bool `json:"isActive"`
 	Kind string `json:"kind"`
@@ -1104,6 +1116,7 @@ type Credential struct {
 type AuditLog struct {
 	ID interface{} `json:"id"`
 	Action string `json:"action"`
+	PayloadRedacted bool `json:"payloadRedacted"`
 	ActionToken string `json:"actionToken"`
 	UserID interface{} `json:"userId"`
 	Username interface{} `json:"username"`
